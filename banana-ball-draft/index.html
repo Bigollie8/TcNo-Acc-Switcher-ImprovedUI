@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>75-0 · Build the Perfect Banana Ball Lineup</title>
+  <meta name="description" content="Spin a season &amp; a Banana Ball team, draft an all-time lineup, and try to go 75-0 on the World Tour." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍌</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🍌</span> <span class="wordmark">75&#8209;0</span></div>
+    <div class="tag">Build the Perfect Banana Ball Lineup</div>
+  </header>
+
+  <main>
+    <!-- ================= START ================= -->
+    <section id="screen-start" class="screen">
+      <div class="hero">
+        <h1>Can you go <span class="big-num">75&#8209;0</span>?</h1>
+        <p class="lede">
+          Spin a <strong>season</strong> and a <strong>Banana Ball team</strong>, draft a player from
+          that roster for every spot in the lineup, then simulate all 75 stops of the World Tour.
+          Build the perfect undefeated season.
+        </p>
+
+        <div class="mode-pick">
+          <span class="mode-label">Mode</span>
+          <button class="mode on" data-mode="standard">
+            <b>Standard</b><small>Stats visible while you draft</small>
+          </button>
+          <button class="mode" data-mode="hard">
+            <b>Hard</b><small>Stats hidden — draft on gut &amp; knowledge</small>
+          </button>
+        </div>
+
+        <button id="play-btn" class="cta">▶ Start Drafting</button>
+        <p id="best-line" class="best-line"></p>
+
+        <div class="rules">
+          <button id="rules-toggle" class="rules-toggle">How it works &amp; Banana Ball rules ▾</button>
+          <div id="rules-body" class="rules-body hidden">
+            <h3>How the draft works</h3>
+            <ul>
+              <li>Your lineup has <strong>11 spots</strong>: a Pitcher, the 8 fielders, a Closer, and a uniquely Banana-Ball <strong>Entertainer</strong>.</li>
+              <li>Each pick, the slot machine spins a <strong>season (2020–2026)</strong> and a <strong>team</strong>. You can only draft players who were on that roster that year.</li>
+              <li>Only the <strong>Bananas</strong> and <strong>Party Animals</strong> existed in the legacy years (2020–2023). The Firefighters joined in 2024, the Texas Tailgaters in 2025, and the Coconuts &amp; Clowns in 2026.</li>
+              <li>No re-spins — choose the best available player and move on.</li>
+              <li><strong>Chemistry bonus:</strong> spreading your picks across more teams and seasons makes your squad stronger.</li>
+            </ul>
+            <h3>Real Banana Ball rules (for flavor)</h3>
+            <ul>
+              <li>Win an inning, win a point — first team to 5 points wins. Every run counts in the final inning.</li>
+              <li>Two-hour clock; no new inning after 1 h 50 m.</li>
+              <li>No walks: ball four = a sprint while every fielder must touch the ball.</li>
+              <li>No bunting, no mound visits, and stepping out of the box is a strike.</li>
+              <li>A fan who catches a foul ball records an out.</li>
+            </ul>
+            <p class="disclaimer">
+              Rosters are based on the real 2026 Banana Ball Championship League teams. Player tenure years and
+              the in-game ratings are approximations for gameplay — Banana Ball doesn't publish box-score stats.
+              This is an unofficial fan project and isn't affiliated with or endorsed by the Savannah Bananas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DRAFT ================= -->
+    <section id="screen-draft" class="screen hidden">
+      <div id="draft" class="draft-wrap">
+        <div class="draft-head">
+          <span id="progress" class="progress-text">0 / 11 drafted</span>
+          <div class="progress-track"><span id="progress-bar" class="progress-fill"></span></div>
+        </div>
+        <div id="stage" class="stage"></div>
+        <h2 class="board-title">Your Lineup</h2>
+        <div id="board" class="board"></div>
+      </div>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section id="screen-results" class="screen hidden">
+      <div class="results-wrap">
+        <div class="scoreboard">
+          <div class="record-block">
+            <div id="result-record" class="record">0-0</div>
+            <div id="result-grade" class="grade"></div>
+            <div id="result-sub" class="record-sub"></div>
+          </div>
+          <div class="components">
+            <h3>Team Breakdown</h3>
+            <div id="result-components"></div>
+            <p id="chem-note" class="chem-note"></p>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="redraft-btn" class="cta">🎰 Draft Again</button>
+          <button id="share-btn" class="btn-ghost">📋 Share Result</button>
+          <button id="again-btn" class="btn-ghost">⟲ Menu</button>
+        </div>
+
+        <h2 class="board-title">Final Lineup</h2>
+        <div id="result-board" class="board"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    🍌 An unofficial Banana Ball fan game · inspired by 82-0 &amp; Diamond Draft · not affiliated with the Savannah Bananas
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
